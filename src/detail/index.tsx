@@ -2,10 +2,11 @@ import React from "react";
 import { useParams } from "react-router-dom";
 import * as T from "../lib/type";
 
+import NotFound from "../not-found";
 import Content from "./content";
 
 const isMbti = (mbti: number): mbti is T.MBTI => {
-  if (isNaN(mbti)) {
+  if (!Number.isInteger(mbti)) {
     return false;
   }
 
@@ -22,8 +23,8 @@ export default () => {
   const nMbti = Number(mbti);
 
   if (!isMbti(nMbti)) {
-    throw Error("mbti is undefined");
+    return <NotFound />;
   }
 
-  return <Content mbtiId={nMbti} />;
+  return <Content key={nMbti} mbtiId={nMbti} />;
 };

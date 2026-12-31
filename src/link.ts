@@ -1,5 +1,7 @@
 export const links = {
   mbti: { name: "MBTI", link: "/mbti" },
+  income: { name: "Income", link: "/income" },
+  iq: { name: "IQ", link: "/iq" },
   zodiac: { name: "Zodiac", link: "/zodiac" },
 };
 

@@ -6,10 +6,8 @@ const ghUrlSha = `${ghUrl}/commit/${sha}`;
 
 export const SourceCodeLink = () => {
   return (
-    <a href={ghUrl}>
-      <i className="fa fa-link"></i> Source Code
-    </a>
+    <a href={ghUrl}>Source code</a>
   );
 };
 
-export const Sha = () => <a href={ghUrlSha}>{sha}</a>;
+export const Sha = () => <a href={ghUrlSha}>{sha.slice(0, 7)}</a>;
