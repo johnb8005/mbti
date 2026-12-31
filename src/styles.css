@@ -256,19 +256,53 @@ tbody th a:hover { text-decoration: underline; }
 .cell-bar { display: block; height: 0.375rem; margin-top: 0.25rem; background: var(--tint); }
 
 /* Zodiac */
-.zodiac { display: grid; gap: 2rem clamp(2rem, 6vw, 5rem); margin: 2rem 0 3.5rem; align-items: center; }
-@media (min-width: 56rem) { .zodiac { grid-template-columns: 1fr 1fr; } }
-.wheel { width: 100%; max-width: 36rem; margin: 0 auto; }
-.wheel g { cursor: pointer; }
-.wheel path { fill: var(--tint); stroke: var(--ground); stroke-width: 3; transition: fill 0.2s; }
-.wheel text { fill: var(--deep); text-anchor: middle; }
-.wheel-symbol { font-size: 34px; }
-.wheel-name { font: 600 13px var(--text); }
-.wheel .wheel-center { fill: var(--ink); font-size: 120px; }
-.wheel g:hover path, .wheel g[aria-pressed="true"] path { fill: var(--deep); }
-.wheel g:hover text, .wheel g[aria-pressed="true"] text { fill: var(--tint); }
-.wheel g:focus { outline: 0; }
-.wheel g:focus-visible path { stroke: var(--ink); stroke-width: 5; }
+.zodiac { display: grid; gap: 2rem clamp(2rem, 6vw, 5rem); margin: 2rem 0; align-items: center; }
+@media (min-width: 56rem) { .zodiac { grid-template-columns: 7fr 5fr; } }
+.table-title { margin-top: 3.5rem; }
+.solar { display: block; width: 100%; max-width: 44rem; margin: 0 auto; }
+.solar text { text-anchor: middle; }
+.solar .label-left { text-anchor: end; }
+.sky { fill: var(--ink); }
+.orbit { fill: none; stroke: #57527f; stroke-width: 1; transition: stroke 0.3s; }
+.orbit.is-ruler { stroke: #fff; stroke-width: 2; }
+.sign-segment { cursor: pointer; }
+.sign-segment:focus { outline: 0; }
+.sign-segment path { fill: var(--tint); stroke: var(--ground); stroke-width: 3; transition: fill 0.2s; }
+.sign-segment text { fill: var(--deep); }
+.sign-segment:hover path, .sign-segment[aria-pressed="true"] path { fill: var(--deep); }
+.sign-segment:hover text, .sign-segment[aria-pressed="true"] text { fill: var(--tint); }
+.sign-segment:focus-visible path { stroke: var(--ink); stroke-width: 6; }
+.segment-symbol { font-size: 40px; }
+.segment-name { font: 600 15px var(--text); }
+
+.earth, .level { transition: transform 0.9s cubic-bezier(0.45, 0, 0.2, 1); }
+.earth { transform-origin: 320px 320px; }
+.earth line { stroke: #fff; stroke-width: 2; stroke-dasharray: 2 6; stroke-linecap: round; }
+.earth text, .body text { fill: #cfcbe6; font: 500 14px var(--text); paint-order: stroke; stroke: var(--ink); stroke-width: 4px; stroke-linejoin: round; }
+.earth text { fill: #fff; font-weight: 650; }
+.body .sun-name { fill: #6b3300; stroke: none; font-weight: 700; }
+.body.is-ruler circle { stroke: #fff; stroke-width: 3; }
+.body.is-ruler text:not(.sun-name) { fill: #fff; font-weight: 700; font-size: 18px; }
+.body-earth { fill: #5aa9f0; }
+.body-0 { fill: #ffcb45; }
+.body-1 { fill: #d9d7e3; }
+.body-2 { fill: #b3adc9; }
+.body-3 { fill: #f2c879; }
+.body-4 { fill: #f07a5c; }
+.body-5 { fill: #e3ad85; }
+.body-6 { fill: #ead08a; }
+.body-7 { fill: #8fdcdc; }
+.body-8 { fill: #7f97f5; }
+.body-9 { fill: #cbb0ac; }
+.saturn-ring { fill: none; stroke: #ead08a; stroke-width: 2; }
+/* On small screens only Earth, the Sun and the ruling planet keep a name */
+@media (max-width: 40rem) {
+  .solar { width: calc(100% + 1.25rem); margin: 0 -0.625rem; }
+  .segment-name { font-size: 17px; }
+  .body:not(.is-ruler) text:not(.sun-name) { display: none; }
+  .earth text { font-size: 20px; }
+  .body.is-ruler text:not(.sun-name) { font-size: 24px; }
+}
 .sign-name { display: inline-block; padding: 0.25rem 0.875rem 0.375rem; background: var(--tint); color: var(--deep); font-size: clamp(2rem, 4vw, 3rem); }
 .facts { margin-top: 1rem; }
 .facts div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.4rem 0; border-bottom: 1px solid var(--line); }

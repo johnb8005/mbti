@@ -55,6 +55,11 @@ export const toDate = (t) => {
   const dateEnd = dateMinusOneDay(toDateStart((t + 1) % 12));
   return dateStart + " - " + dateEnd;
 };
+export const fromDate = (month, day) => {
+  const date = String(month).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+  const [latest] = list.filter((z) => toDateStart(z) <= date).sort((a, b) => toDateStart(a) < toDateStart(b) ? 1 : -1);
+  return latest === void 0 ? T.ZodiacSign.Capricorn : latest;
+};
 const dateMinusOneDay = (s) => {
   const [ms, ds] = s.split("-");
   const m = Number(ms);
