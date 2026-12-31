@@ -88,6 +88,24 @@ export const toDate = (t: T.ZodiacSign) => {
   return dateStart + " - " + dateEnd;
 };
 
+/**
+ * @param month 1-12
+ * @param day 1-31
+ * @returns the sun sign on that day
+ */
+export const fromDate = (month: number, day: number): T.ZodiacSign => {
+  const date =
+    String(month).padStart(2, "0") + "-" + String(day).padStart(2, "0");
+
+  // the latest sign to have started this year, if any; early January still
+  // belongs to Capricorn, which started in December
+  const [latest] = list
+    .filter((z) => toDateStart(z) <= date)
+    .sort((a, b) => (toDateStart(a) < toDateStart(b) ? 1 : -1));
+
+  return latest === undefined ? T.ZodiacSign.Capricorn : latest;
+};
+
 const dateMinusOneDay = (s: string): string => {
   const [ms, ds] = s.split("-");
   const m = Number(ms);

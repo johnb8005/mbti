@@ -48,3 +48,13 @@ test("to degree", () => {
   expect(M.toDegreeStart(T.ZodiacSign.Libra)).toEqual(180);
   expect(M.toDegreeStart(T.ZodiacSign.Aquarius)).toEqual(300);
 });
+
+test("from date", () => {
+  expect(M.fromDate(1, 1)).toEqual(T.ZodiacSign.Capricorn);
+  expect(M.fromDate(1, 19)).toEqual(T.ZodiacSign.Capricorn);
+  expect(M.fromDate(1, 20)).toEqual(T.ZodiacSign.Aquarius);
+  expect(M.fromDate(3, 20)).toEqual(T.ZodiacSign.Pisces);
+  expect(M.fromDate(3, 21)).toEqual(T.ZodiacSign.Aries);
+  expect(M.fromDate(12, 21)).toEqual(T.ZodiacSign.Sagittarius);
+  expect(M.fromDate(12, 31)).toEqual(T.ZodiacSign.Capricorn);
+});
