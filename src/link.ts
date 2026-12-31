@@ -5,6 +5,10 @@ export const links = {
   zodiac: { name: "Zodiac", link: "/zodiac" },
 };
 
-export const menus: { name: string; link: string }[] = Object.values(links);
+// income and IQ are contested, they are only linked from the type pages
+export const menus: { name: string; link: string }[] = [
+  links.mbti,
+  links.zodiac,
+];
 
 export default links;

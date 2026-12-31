@@ -105,33 +105,41 @@ const Content = ({ mbtiId }: { mbtiId: T.MBTI }) => {
           </div>
         </section>
 
-        <section>
-          <h2>Income potential</h2>
-          {income && (
-            <p>
-              <strong className="figure">
-                {formatDollars(income[1].incomes.value)}
-              </strong>
-              average income, age 21+
-            </p>
-          )}
+        <details className="debated">
+          <summary>Income and IQ (highly debated)</summary>
           <p>
-            <Link to="/income">Compare income across types</Link>
+            These links to personality type are contested. Treat the figures as
+            curiosities, not predictions.
           </p>
-        </section>
-
-        <section>
-          <h2>IQ</h2>
-          {iq && (
-            <p>
-              <strong className="figure">{(iq[2] / iq[3]).toFixed(2)}</strong>
-              gifted/norm ratio
-            </p>
-          )}
-          <p>
-            <Link to="/iq">Compare IQ across types</Link>
-          </p>
-        </section>
+          <div className="debated-figures">
+            <div>
+              <h3>Income potential</h3>
+              {income && (
+                <p>
+                  <strong className="figure">
+                    {formatDollars(income[1].incomes.value)}
+                  </strong>
+                  average income, age 21+
+                </p>
+              )}
+              <p>
+                <Link to="/income">Compare income across types</Link>
+              </p>
+            </div>
+            <div>
+              <h3>IQ</h3>
+              {iq && (
+                <p>
+                  <strong className="figure">{(iq[2] / iq[3]).toFixed(2)}</strong>
+                  gifted/norm ratio
+                </p>
+              )}
+              <p>
+                <Link to="/iq">Compare IQ across types</Link>
+              </p>
+            </div>
+          </div>
+        </details>
 
         <section className="read-more">
           <h2>More on {code}</h2>

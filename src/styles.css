@@ -222,7 +222,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .partners .tile-name { font-size: 1rem; }
 .figure { display: block; font: 800 3rem/1.1 var(--display); letter-spacing: -0.02em; color: var(--deep); }
 
+.debated { grid-column: 1 / -1; color: var(--ink-soft); }
+.debated summary { width: fit-content; padding: 0.5rem 0; cursor: pointer; }
+.debated summary:hover { color: var(--ink); }
+.debated-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.debated h3 { margin: 0; font: 700 1.125rem/1.2 var(--display); }
+.debated .figure { font-size: 1.75rem; }
+
 /* Charts */
+.note { color: var(--ink-soft); }
 .role-key { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 1.5rem; }
 .role-key li { padding: 0.25rem 0.75rem; background: var(--tint); color: var(--deep); font-weight: 600; }
 .two-up { display: grid; gap: 3.5rem clamp(2rem, 6vw, 5rem); }

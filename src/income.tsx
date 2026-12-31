@@ -70,6 +70,10 @@ export default () => (
         Truity, Personality and Income Report 2019
       </a>
     </p>
+    <p className="note">
+      Highly debated: treat these figures as curiosities, not predictions about
+      any person.
+    </p>
     <RoleKey />
 
     <section>

@@ -18,6 +18,10 @@ export default () => (
         What’s the relationship between an MBTI and IQ, Quora
       </a>
     </p>
+    <p className="note">
+      Highly debated: treat these figures as curiosities, not predictions about
+      any person.
+    </p>
     <RoleKey />
     <section>
       <h2>Gifted/norm ratio</h2>
