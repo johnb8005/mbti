@@ -1,36 +1,58 @@
 import React from "../_snowpack/pkg/react.js";
-import Chart from "./components/charts/bar-chart.js";
-import ChartGrouped from "./components/charts/bar-chart-grouped.js";
+import {Link} from "../_snowpack/pkg/react-router-dom.js";
+import BarList from "./components/bar-list.js";
+import RoleKey from "./components/role-key.js";
 import * as Income from "./lib/income.js";
 import * as T from "./lib/type.js";
-const getIncomeByAgeBracket = () => {
-  const idxs = [1, 2, 3, 4, 5, 6];
-  return idxs.map((idx) => {
-    const data = Income.averageIncomes.map((x) => x[idx]);
-    const label = Income.averageIncomesLabels[idx];
-    return {data, label};
-  });
-};
-export default () => {
-  const incomes = Income.incomes.map(([_mbti, income]) => income.incomes.value);
-  const labels = Income.incomes.map(([mbti]) => T.MBTI[mbti]);
-  const above150 = Income.incomeAbove150k.map(([_1, _2, value]) => value);
-  const below150 = Income.incomeUnder15k.map(([_1, _2, value]) => value);
-  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("h2", null, "Income for the different MBTI types"), /* @__PURE__ */ React.createElement("p", null, "Source:", " ", /* @__PURE__ */ React.createElement("a", {
-    href: "https://www.truity.com/sites/default/files/fillpdf/personalityandincomereport2019.pdf"
-  }, /* @__PURE__ */ React.createElement("i", {
-    className: "fa fa-link"
-  }))), /* @__PURE__ */ React.createElement("h4", null, "Average Income By Personality (age 21+)"), /* @__PURE__ */ React.createElement(Chart, {
-    labels,
-    data: incomes
-  }), /* @__PURE__ */ React.createElement("h4", null, "Percentage of Each Type Earning $150k+ (Respondants Age 30-59)"), /* @__PURE__ */ React.createElement(Chart, {
-    labels,
-    data: above150
-  }), /* @__PURE__ */ React.createElement("h4", null, "Percentage of Each Type Earning less than $15k (Respondants Age 21+)"), /* @__PURE__ */ React.createElement(Chart, {
-    labels,
-    data: below150
-  }), /* @__PURE__ */ React.createElement("h4", null, "Income by age bracket"), /* @__PURE__ */ React.createElement(ChartGrouped, {
-    labels,
-    datasets: getIncomeByAgeBracket()
-  }));
-};
+import {formatDollars, roleClass} from "./utils.js";
+const formatPercent = (n) => n.toFixed(1) + "%";
+const averages = Income.incomes.map(([mbti, {incomes}]) => ({
+  mbti,
+  value: incomes.value
+}));
+const toRows = (list) => list.map(([mbti, _n, value]) => ({mbti, value}));
+const brackets = [1, 2, 3, 4, 5, 6, 7];
+const highest = Math.max(...Income.averageIncomes.map((row) => Math.max(...brackets.map((b) => row[b]))));
+const AgeTable = () => /* @__PURE__ */ React.createElement("div", {
+  className: "table-scroll",
+  tabIndex: 0,
+  role: "region",
+  "aria-label": "Average income by age"
+}, /* @__PURE__ */ React.createElement("table", {
+  className: "age-table"
+}, /* @__PURE__ */ React.createElement("thead", null, /* @__PURE__ */ React.createElement("tr", null, /* @__PURE__ */ React.createElement("th", {
+  scope: "col"
+}, "Type"), brackets.map((b) => /* @__PURE__ */ React.createElement("th", {
+  scope: "col",
+  key: b
+}, Income.averageIncomesLabels[b])))), /* @__PURE__ */ React.createElement("tbody", null, Income.averageIncomes.map((row) => /* @__PURE__ */ React.createElement("tr", {
+  key: row[0],
+  className: roleClass(row[0])
+}, /* @__PURE__ */ React.createElement("th", {
+  scope: "row"
+}, /* @__PURE__ */ React.createElement(Link, {
+  to: `/${row[0]}/detail`
+}, T.MBTI[row[0]])), brackets.map((b) => /* @__PURE__ */ React.createElement("td", {
+  key: b
+}, formatDollars(row[b]), /* @__PURE__ */ React.createElement("span", {
+  className: "cell-bar",
+  style: {width: `${row[b] / highest * 100}%`}
+}))))))));
+export default () => /* @__PURE__ */ React.createElement("div", {
+  className: "page"
+}, /* @__PURE__ */ React.createElement("h1", null, "Income for the different MBTI types"), /* @__PURE__ */ React.createElement("p", null, "Source:", " ", /* @__PURE__ */ React.createElement("a", {
+  href: "https://www.truity.com/sites/default/files/fillpdf/personalityandincomereport2019.pdf"
+}, "Truity, Personality and Income Report 2019")), /* @__PURE__ */ React.createElement("p", {
+  className: "note"
+}, "Highly debated: treat these figures as curiosities, not predictions about any person."), /* @__PURE__ */ React.createElement(RoleKey, null), /* @__PURE__ */ React.createElement("section", null, /* @__PURE__ */ React.createElement("h2", null, "Average income by personality"), /* @__PURE__ */ React.createElement("p", null, "Respondents age 21+"), /* @__PURE__ */ React.createElement(BarList, {
+  rows: averages,
+  format: formatDollars
+})), /* @__PURE__ */ React.createElement("div", {
+  className: "two-up"
+}, /* @__PURE__ */ React.createElement("section", null, /* @__PURE__ */ React.createElement("h2", null, "Earning $150k or more"), /* @__PURE__ */ React.createElement("p", null, "Percentage of each type, respondents age 30–59"), /* @__PURE__ */ React.createElement(BarList, {
+  rows: toRows(Income.incomeAbove150k),
+  format: formatPercent
+})), /* @__PURE__ */ React.createElement("section", null, /* @__PURE__ */ React.createElement("h2", null, "Earning less than $15k"), /* @__PURE__ */ React.createElement("p", null, "Percentage of each type, respondents age 21+"), /* @__PURE__ */ React.createElement(BarList, {
+  rows: toRows(Income.incomeUnder15k),
+  format: formatPercent
+}))), /* @__PURE__ */ React.createElement("section", null, /* @__PURE__ */ React.createElement("h2", null, "Income by age bracket"), /* @__PURE__ */ React.createElement(AgeTable, null)));

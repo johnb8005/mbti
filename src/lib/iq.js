@@ -12,7 +12,7 @@ export const iqsDist = [
   [T.MBTI.ENFP, 127, 2.63, 9.37],
   [T.MBTI.ESFP, 746, 15.45, 7.6],
   [T.MBTI.ENTP, 548, 11.35, 4.89],
-  [T.MBTI.ESTP, 188, 3.89, 14.97],
+  [T.MBTI.ESTJ, 188, 3.89, 14.97],
   [T.MBTI.ESFJ, 160, 3.31, 13.97],
   [T.MBTI.ENFJ, 220, 4.55, 3.61],
   [T.MBTI.ENTJ, 282, 5.84, 3.93]

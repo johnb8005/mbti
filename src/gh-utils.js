@@ -7,10 +7,8 @@ const ghUrlSha = `${ghUrl}/commit/${sha}`;
 export const SourceCodeLink = () => {
   return /* @__PURE__ */ React.createElement("a", {
     href: ghUrl
-  }, /* @__PURE__ */ React.createElement("i", {
-    className: "fa fa-link"
-  }), " Source Code");
+  }, "Source code");
 };
 export const Sha = () => /* @__PURE__ */ React.createElement("a", {
   href: ghUrlSha
-}, sha);
+}, sha.slice(0, 7));
